@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Inscrição — 3º Chama's da Poesia</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<style>
+:root{--vinho:#4a0d12;--vermelho:#c8102e;--chama:#ff8a00;--ouro:#ffc72c;--verde:#00703c;--papel:#fffaf0;--tinta:#2b1a12}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;padding:24px 12px;font-family:'Nunito Sans',Arial,sans-serif;color:var(--tinta);min-height:100vh;
+ background:radial-gradient(circle at 50% 0,var(--ouro),var(--chama) 30%,var(--vermelho) 65%,var(--vinho)) fixed}
+.container{max-width:820px;margin:0 auto 24px;background:var(--papel);border-radius:22px;overflow:hidden;box-shadow:0 24px 60px rgba(40,0,0,.45)}
+header{background:var(--vinho);color:#fff;text-align:center}
+header img{width:100%;display:block}
+header::after,footer::before{content:"";display:block;height:12px;background:linear-gradient(105deg,var(--verde) 0 38%,var(--vermelho) 38% 62%,var(--ouro) 62%)}
+header h1{font:400 clamp(26px,5vw,42px)/1.15 'Alfa Slab One',Georgia,serif;color:var(--ouro);margin:0;padding:24px 16px 6px;text-shadow:0 3px 0 rgba(0,0,0,.35)}
+header p{margin:0;padding:0 16px 22px;color:#ffe9cf}
+#contador{background:var(--vermelho);color:#fff;text-align:center;padding:14px;font-weight:700}
+#tempoRestante{display:block;font:400 clamp(24px,6vw,34px) 'Alfa Slab One',Georgia,serif;color:var(--ouro);font-variant-numeric:tabular-nums}
+#contador.encerrado{background:#2b0a0a}
+main{padding:28px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.full{grid-column:1/-1}
+h2.secao{grid-column:1/-1;margin:14px 0 0;font:400 20px 'Alfa Slab One',Georgia,serif;color:var(--vermelho);display:flex;align-items:center;gap:12px}
+h2.secao:first-child{margin-top:0}
+h2.secao::after{content:"";flex:1;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--chama),transparent)}
+label{display:block;font-size:14px;font-weight:800;margin-bottom:6px}
+input,select{width:100%;font:16px 'Nunito Sans',Arial,sans-serif;color:var(--tinta);background:#fff;padding:12px 14px;border:2px solid #ead7bb;border-radius:12px;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus{outline:0;border-color:var(--chama);box-shadow:0 0 0 4px rgba(255,138,0,.25)}
+.download-link{display:inline-block;padding:13px 22px;border-radius:999px;border:2px solid var(--verde);color:var(--verde);font-weight:800;text-decoration:none}
+.download-link:hover{background:var(--verde);color:#fff}
+.dica{margin:0;text-align:center;font-size:14px;font-weight:700;color:#8a4300}
+.checkbox-row{display:flex;align-items:center;gap:10px;background:#fff1d6;border-radius:12px;padding:12px 14px}
+.checkbox-row input{width:22px;height:22px;flex:none;accent-color:var(--verde)}
+.checkbox-row label{margin:0}
+.controls{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:24px}
+button{font:800 16px 'Nunito Sans',Arial,sans-serif;cursor:pointer;border:0;border-radius:999px;padding:15px 30px;color:#fff;background:linear-gradient(135deg,var(--vermelho),#e8590c);box-shadow:0 6px 0 #7c0a1c;transition:transform .1s,box-shadow .1s,filter .2s}
+button:hover{filter:brightness(1.1)}
+button:active{transform:translateY(4px);box-shadow:0 2px 0 #7c0a1c}
+button:disabled{opacity:.6;cursor:wait}
+button.secondary{background:transparent;color:var(--vinho);border:2px solid #d9bf97;box-shadow:none}
+button:focus-visible,.download-link:focus-visible{outline:3px solid var(--vinho);outline-offset:3px}
+.msg{display:none;margin-top:16px;padding:12px;border-radius:12px;text-align:center;font-weight:700}
+.warn{background:#ffe3e3;color:#8f0a1e}
+footer{text-align:center;font-size:13px;background:var(--vinho);color:#ffe9cf}
+footer::before{margin-bottom:14px}
+footer{padding-bottom:16px}
+#envio{border:0;border-top:10px solid var(--chama);border-radius:20px;width:min(380px,92vw);padding:28px 20px;text-align:center;background:var(--papel);color:var(--tinta)}
+#envio::backdrop{background:rgba(40,5,5,.75)}
+.rota{display:flex;justify-content:space-between;font-size:42px;position:relative}
+.rota .ficha{position:absolute;left:0;top:8px;font-size:28px;animation:voar 1.4s ease-in-out infinite}
+@keyframes voar{0%{left:8%;opacity:0}20%,80%{opacity:1}100%{left:80%;opacity:0}}
+.barra{height:12px;background:#f1e2c8;border-radius:6px;overflow:hidden;margin:18px 0 10px}
+.barra div{height:100%;width:0;background:linear-gradient(90deg,var(--ouro),var(--vermelho));transition:width .5s}
+#resultado h2{color:var(--verde);margin:10px 0}
+#resultado p{white-space:pre-line}
+@media(max-width:700px){body{padding:0}.container{border-radius:0;margin:0}main{padding:18px}.grid{grid-template-columns:minmax(0,1fr)}.controls button,.download-link{width:100%;text-align:center}}
+@media(prefers-reduced-motion:reduce){.rota .ficha{animation:none;left:45%}*{transition:none!important}}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+  <img src="https://raw.githubusercontent.com/CCN1989/Imagens/refs/heads/main/Chamas%20da%20Poesia%20Ga%C3%BAcha.png">
+  <h1>Inscrição — 3º Chama's da Poesia</h1>
+  <p>Preencha todos os campos (inscrições até 10/02/2027)</p>
+</header>
+
+<div id="contador">
+ ⏳ Inscrições encerram em <span id="tempoRestante"></span>
+</div>
+
+<main>
+<form id="ficha">
+
+<div class="grid">
+
+<h2 class="secao">Quem vai declamar</h2>
+
+<div class="full">
+<label for="nome">Nome do Concorrente</label>
+<input id="nome" required>
+</div>
+
+<div class="full">
+<label for="modalidade">Categoria</label>
+<select id="modalidade" required>
+<option value="">— selecione —</option>
+<option>Prenda Pré-Mirim</option>
+<option>Peão Pré-Mirim</option>
+<option>Prenda Mirim</option>
+<option>Peão Mirim</option>
+<option>Prenda Juvenil</option>
+<option>Peão Juvenil</option>
+<option>Prenda Adulta</option>
+<option>Peão Adulto</option>
+<option>Prenda Veterana</option>
+<option>Peão Veterano</option>
+<option>Prenda Chinoca</option>
+<option>Peão Xiru</option>
+</select>
+</div>
+
+<h2 class="secao">De onde vem</h2>
+
+<div class="full">
+<label for="entidade">Entidade Tradicionalista</label>
+<input id="entidade" required>
+</div>
+
+<div>
+<label for="cidade">Cidade</label>
+<input id="cidade" required>
+</div>
+
+<div>
+<label for="regiao">Região Tradicionalista</label>
+<select id="regiao" required>
+<option value="">— selecione —</option>
+<option>1ª</option>
+<option>2ª</option>
+<option>3ª</option>
+<option>4ª</option>
+<option>5ª</option>
+<option>6ª</option>
+<option>7ª</option>
+<option>8ª</option>
+<option>9ª</option>
+<option>10ª</option>
+<option>11ª</option>
+<option>12ª</option>
+<option>13ª</option>
+<option>14ª</option>
+<option>15ª</option>
+<option>16ª</option>
+<option>17ª</option>
+<option>18ª</option>
+<option>19ª</option>
+<option>20ª</option>
+<option>21ª</option>
+<option>22ª</option>
+<option>23ª</option>
+<option>24ª</option>
+<option>25ª</option>
+<option>26ª</option>
+<option>27ª</option>
+<option>28ª</option>
+<option>29ª</option>
+<option>30ª</option>
+</select>
+</div>
+
+<div class="full">
+  <label for="amadrinhador">Amadrinhador</label>
+  <select id="amadrinhador" required>
+    <option value="">— selecione —</option>
+    <option value="true">Sim</option>
+    <option value="false">Não</option>
+  </select>
+</div>
+
+
+<div class="full">
+<label for="nascimento">Data de nascimento</label>
+<input type="date" id="nascimento" required>
+</div>
+
+<h2 class="secao">Contato e documentos</h2>
+
+<div>
+<label for="telefone">Telefone (WhatsApp)</label>
+<input type="tel" id="telefone" autocomplete="tel" required>
+</div>
+
+<div>
+<label for="email">E-mail</label>
+<input type="email" id="email" required>
+</div>
+
+<div class="full">
+<label for="cartao">Cartão Tradicionalista</label>
+<input id="cartao" required>
+</div>
+
+<h2 class="secao">Regulamento</h2>
+
+<div class="full" style="text-align:center;">
+<a href="https://drive.google.com/u/0/uc?id=1HQv-1oisMiBJc-FFTsH5LWhiW16OCciP&export=download"
+   target="_blank" class="download-link" id="btnRegulamento">
+📄 Baixar regulamento
+</a>
+</div>
+
+<p class="full dica" id="dica" aria-live="polite"></p>
+
+<div class="full checkbox-row">
+<input type="checkbox" id="aceite" disabled required>
+<label for="aceite">Li e aceito o regulamento</label>
+</div>
+
+</div>
+
+<div class="controls">
+<button type="submit">Enviar inscrição</button>
+<button type="button" class="secondary"
+ onclick="window.location.href='https://www.ctgchamanativa.com.br'">
+Voltar ao site
+</button>
+</div>
+
+<div id="msgWarn" class="msg warn"></div>
+
+</form>
+</main>
+
+<footer>
+CTG Chama Nativa • Sistema de Inscrições • Concurso Declamação
+</footer>
+
+</div>
+
+<dialog id="envio" aria-live="polite">
+  <div id="enviando">
+    <div class="rota" aria-hidden="true"><span>📱</span><span class="ficha">📄</span><span>🗄️</span></div>
+    <div class="barra"><div id="progresso"></div></div>
+    <b id="etapa"></b>
+    <p>Não feche esta página.</p>
+  </div>
+  <div id="resultado" hidden>
+    <div style="font-size:52px">✅</div>
+    <h2>Inscrição recebida com sucesso!</h2>
+    <p id="detalhe"></p>
+    <button type="button" id="btnOk">OK</button>
+  </div>
+</dialog>
+
+<script>
+const GAS_WEB_APP_URL =
+"https://script.google.com/macros/s/AKfycbzsSfkJhlKjmuZAk1HrJWG4Kkf7C20P-nlzyQLadveOtr6cFh1RV1cCl-0KAu0Um5WVeg/exec";
+
+const encerramento = new Date('2027-02-10T23:59:59-03:00');
+const tempoSpan = document.getElementById('tempoRestante');
+const contadorDiv = document.getElementById('contador');
+const form = document.getElementById('ficha');
+const aceite = document.getElementById('aceite');
+const envio = document.getElementById('envio');
+const dica = document.getElementById('dica');
+const DICA_INICIAL = '⬆️ Faça o download do regulamento para aceitar.';
+dica.innerText = DICA_INICIAL;
+const msgWarn = document.getElementById('msgWarn');
+const btnSubmit = form.querySelector('button[type="submit"]');
+
+// ⏳ CONTADOR
+function atualizarContador() {
+  const diff = encerramento - new Date();
+  if (diff <= 0) {
+    contadorDiv.classList.add('encerrado');
+    tempoSpan.innerText = 'INSCRIÇÕES ENCERRADAS';
+    form.style.display = 'none';
+    return;
+  }
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor(diff / 3600000) % 24;
+  const m = Math.floor(diff / 60000) % 60;
+  const s = Math.floor(diff / 1000) % 60;
+  tempoSpan.innerText = `${d}d ${h}h ${m}m ${s}s`;
+}
+setInterval(atualizarContador, 1000);
+atualizarContador();
+
+// 📄 LIBERA ACEITE APÓS DOWNLOAD
+document.getElementById('btnRegulamento').onclick = () => {
+  aceite.disabled = false;
+  dica.innerText = 'Regulamento baixado. Agora marque o aceite abaixo.';
+};
+
+// 🚚 ANIMAÇÃO DE ENVIO
+let relogio;
+function etapa(texto, pct) {
+  document.getElementById('etapa').innerText = texto;
+  document.getElementById('progresso').style.width = pct + '%';
+}
+function iniciarEnvio() {
+  enviando.hidden = false;
+  resultado.hidden = true;
+  etapa('Realizando inscrição...', 15);
+  envio.showModal();
+  let passo = 0;
+  relogio = setInterval(() => {
+    const passos = [['Enviando dados para o sistema...', 45], ['Gravando sua ficha...', 70], ['Aguardando confirmação...', 90]];
+    if (passo < passos.length) etapa(...passos[passo++]);
+  }, 1500);
+}
+// Esc não fecha a janela durante o envio
+envio.addEventListener('cancel', e => { if (!enviando.hidden) e.preventDefault(); });
+document.getElementById('btnOk').onclick = () => envio.close();
+
+// volta a ficha ao estado inicial depois do OK
+envio.addEventListener('close', () => {
+  if (resultado.hidden) return;
+  form.reset();
+  aceite.disabled = true;
+  dica.innerText = DICA_INICIAL;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// 📤 SUBMIT
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+
+  msgWarn.style.display = 'none';
+
+  if (!aceite.checked) {
+    msgWarn.innerText = '⚠️ É necessário aceitar o regulamento.';
+    msgWarn.style.display = 'block';
+    return;
+  }
+
+  btnSubmit.disabled = true;
+  btnSubmit.innerText = 'Enviando...';
+
+  const payload = {
+    nome: nome.value,
+    categoria: modalidade.value,
+    nascimento: nascimento.value,
+    entidade: entidade.value,
+    cidade: cidade.value,
+    regiao: regiao.value,
+    amadrinhador: amadrinhador.value === 'true',
+    telefone: telefone.value,
+    email: email.value,
+    cartao: cartao.value,
+    aceite: true
+  };
+
+  iniciarEnvio();
+
+  try {
+    const r = await fetch(GAS_WEB_APP_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    });
+
+    const json = await r.json();
+
+    if (json.success) {
+      etapa('Concluído!', 100);
+      await new Promise(ok => setTimeout(ok, 600));
+      document.getElementById('detalhe').innerText =
+        `Número da inscrição: ${json.code}` +
+        (json.espera ? '\n⏳ Você está na LISTA DE ESPERA.' : '') +
+        '\nAnote o seu número.';
+      enviando.hidden = true;
+      resultado.hidden = false;
+      if (!envio.open) envio.showModal();
+    } else {
+      envio.close();
+      msgWarn.innerText = json.message || 'Erro ao enviar inscrição';
+      msgWarn.style.display = 'block';
+    }
+
+  } catch (err) {
+    envio.close();
+    msgWarn.innerText = '❌ Erro de conexão. Tente novamente.';
+    msgWarn.style.display = 'block';
+  } finally {
+    clearInterval(relogio);
+    btnSubmit.disabled = false;
+    btnSubmit.innerText = 'Enviar inscrição';
+  }
+});
+</script>
+
+
+
+</body>
+</html>
