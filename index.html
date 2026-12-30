@@ -76,6 +76,12 @@ footer::before{margin-bottom:14px}
 <div id="contador">⏳ Carregando <span id="tempoRestante"></span></div>
 
 <main>
+<div class="controls" id="voltarFora" style="margin-top:0" hidden>
+<button type="button" class="secondary"
+ onclick="window.location.href='https://www.ctgchamanativa.com.br'">
+Voltar ao site
+</button>
+</div>
 <form id="ficha" style="display:none">
 
 <div class="grid">
@@ -287,6 +293,8 @@ function atualizarContador() {
     tempoSpan.innerText = 'INSCRIÇÕES ENCERRADAS';
     form.style.display = 'none';
   }
+  // botão externo só aparece quando o formulário está escondido
+  document.getElementById('voltarFora').hidden = form.style.display !== 'none';
 }
 setInterval(atualizarContador, 1000);
 atualizarContador();
