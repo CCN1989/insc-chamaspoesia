@@ -46,9 +46,8 @@ button.secondary{background:transparent;color:var(--vinho);border:2px solid #d9b
 button:focus-visible,.download-link:focus-visible{outline:3px solid var(--vinho);outline-offset:3px}
 .msg{display:none;margin-top:16px;padding:12px;border-radius:12px;text-align:center;font-weight:700}
 .warn{background:#ffe3e3;color:#8f0a1e}
-footer{text-align:center;font-size:13px;background:var(--vinho);color:#ffe9cf}
+footer{text-align:center;font-size:13px;background:var(--vinho);color:#ffe9cf;padding-bottom:16px}
 footer::before{margin-bottom:14px}
-footer{padding-bottom:16px}
 #envio{border:0;border-top:10px solid var(--chama);border-radius:20px;width:min(380px,92vw);padding:28px 20px;text-align:center;background:var(--papel);color:var(--tinta)}
 #envio::backdrop{background:rgba(40,5,5,.75)}
 .rota{display:flex;justify-content:space-between;font-size:42px;position:relative}
@@ -69,17 +68,15 @@ footer{padding-bottom:16px}
 <div class="container">
 
 <header>
-  <img src="https://raw.githubusercontent.com/CCN1989/Imagens/refs/heads/main/Chamas%20da%20Poesia%20Ga%C3%BAcha.png">
+  <img src="https://raw.githubusercontent.com/CCN1989/Imagens/refs/heads/main/Chamas%20da%20Poesia%20Ga%C3%BAcha.png" alt="Chama's da Poesia">
   <h1>Inscrição — 3º Chama's da Poesia</h1>
-  <p>Preencha todos os campos (inscrições até 10/02/2027)</p>
+  <p>Inscrições de 01/01/2027 a 10/02/2027</p>
 </header>
 
-<div id="contador">
- ⏳ Inscrições encerram em <span id="tempoRestante"></span>
-</div>
+<div id="contador">⏳ Carregando <span id="tempoRestante"></span></div>
 
 <main>
-<form id="ficha">
+<form id="ficha" style="display:none">
 
 <div class="grid">
 
@@ -167,7 +164,6 @@ footer{padding-bottom:16px}
   </select>
 </div>
 
-
 <div class="full">
 <label for="nascimento">Data de nascimento</label>
 <input type="date" id="nascimento" required>
@@ -191,7 +187,6 @@ footer{padding-bottom:16px}
 </div>
 
 <h2 class="secao">Regulamento</h2>
-
 
 <div class="full" style="text-align:center;">
 <a href="https://drive.google.com/u/0/uc?id=1Qdv65x2tiweNU0aEYD-PQqk8n0HObifk&export=download"
@@ -252,9 +247,11 @@ Voltar ao site
 const GAS_WEB_APP_URL =
 "https://script.google.com/macros/s/AKfycbzsSfkJhlKjmuZAk1HrJWG4Kkf7C20P-nlzyQLadveOtr6cFh1RV1cCl-0KAu0Um5WVeg/exec";
 
+const abertura = new Date('2027-01-01T00:00:00-03:00');
 const encerramento = new Date('2027-02-10T23:59:59-03:00');
 const tempoSpan = document.getElementById('tempoRestante');
 const contadorDiv = document.getElementById('contador');
+const rotulo = contadorDiv.firstChild;
 const form = document.getElementById('ficha');
 const aceite = document.getElementById('aceite');
 const envio = document.getElementById('envio');
@@ -264,20 +261,32 @@ dica.innerText = DICA_INICIAL;
 const msgWarn = document.getElementById('msgWarn');
 const btnSubmit = form.querySelector('button[type="submit"]');
 
-// ⏳ CONTADOR
-function atualizarContador() {
-  const diff = encerramento - new Date();
-  if (diff <= 0) {
-    contadorDiv.classList.add('encerrado');
-    tempoSpan.innerText = 'INSCRIÇÕES ENCERRADAS';
-    form.style.display = 'none';
-    return;
-  }
+// ⏳ CONTADOR (abertura e encerramento)
+function formatar(diff) {
   const d = Math.floor(diff / 86400000);
   const h = Math.floor(diff / 3600000) % 24;
   const m = Math.floor(diff / 60000) % 60;
   const s = Math.floor(diff / 1000) % 60;
-  tempoSpan.innerText = `${d}d ${h}h ${m}m ${s}s`;
+  return `${d}d ${h}h ${m}m ${s}s`;
+}
+
+function atualizarContador() {
+  const agora = new Date();
+
+  if (agora < abertura) {            // ainda não abriu
+    rotulo.textContent = '📅 Inscrições abrem em ';
+    tempoSpan.innerText = formatar(abertura - agora);
+    form.style.display = 'none';
+  } else if (agora < encerramento) { // aberto
+    rotulo.textContent = '⏳ Inscrições encerram em ';
+    tempoSpan.innerText = formatar(encerramento - agora);
+    form.style.display = '';
+  } else {                           // encerrado
+    contadorDiv.classList.add('encerrado');
+    rotulo.textContent = '';
+    tempoSpan.innerText = 'INSCRIÇÕES ENCERRADAS';
+    form.style.display = 'none';
+  }
 }
 setInterval(atualizarContador, 1000);
 atualizarContador();
@@ -385,8 +394,5 @@ form.addEventListener('submit', async e => {
   }
 });
 </script>
-
-
-
 </body>
 </html>
